@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8d8e1" />
+  <meta name="description" content="Convite interativo do Chá de Bebê da Stella — 23 de janeiro de 2027, às 15h." />
+  <title>Chá de Bebê da Stella</title>
+
+  <!-- Fontes elegantes (serifada + cursiva + leitura suave) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE IDENTIDADE VISUAL (FÁCIL DE EDITAR)
+       ========================================================================== */
+    :root {
+      /* Fundo xadrez (gingham) rosa-claro e branco */
+      --gingham-base: #fff8fa;
+      --gingham-pink: rgba(246, 198, 212, 0.45);
+
+      /* Cartão interno creme com moldura dourada */
+      --card-bg: #fffaf1;
+      --card-bg-top: #fffcf6;
+      --card-gold: #d8b778;
+      --card-gold-light: #ebd6ab;
+      --card-pink-border: #e4b6c4;
+
+      /* Paleta tipográfica da referência */
+      --rose-berry: #d25475;     /* Cursiva: Stella, Sugestão de presente */
+      --brown-dark: #5b3826;     /* Marrom chocolate: CHÁ DE BEBÊ, data, local */
+      --brown-soft: #75503d;     /* Textos secundários */
+      --dusty-rose: #9b6a5d;     /* Rótulos em caixa alta */
+
+      /* Cores dos círculos P, M e G */
+      --size-p-bg: #f9dce4;
+      --size-m-bg: #fbf0b6;
+      --size-g-bg: #f8e0cf;
+
+      /* Acentos */
+      --pink-accent: #eb7d97;
+      --pink-soft: #fbdbe4;
+      --yellow-pastel: #fff2be;
+
+      /* Fontes */
+      --font-script: 'Pinyon Script', 'Brush Script MT', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Sombras */
+      --shadow-card: 0 18px 46px rgba(134, 65, 81, 0.16), 0 4px 14px rgba(134, 65, 81, 0.07);
+      --shadow-btn: 0 8px 20px rgba(210, 84, 117, 0.25);
+    }
+
+    /* ==========================================================================
+       2. RESET E BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--brown-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+
+      /* Fundo xadrez rosa e branco delicado */
+      background-color: var(--gingham-base);
+      background-image:
+        linear-gradient(90deg, var(--gingham-pink) 50%, transparent 50%),
+        linear-gradient(var(--gingham-pink) 50%, transparent 50%);
+      background-size: 36px 36px;
+      background-attachment: fixed;
+
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* ==========================================================================
+       3. SISTEMA DE TELAS E TRANSIÇÕES SUAVES
+       ========================================================================== */
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 20px 14px 38px;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .screen.is-active {
+      display: flex;
+    }
+
+    .screen.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. BOTÃO FLUTUANTE DE EFEITOS SONOROS
+       ========================================================================== */
+    .audio-toggle {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: calc(14px + env(safe-area-inset-right));
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--card-pink-border);
+      background: rgba(255, 253, 245, 0.94);
+      color: var(--rose-berry);
+      box-shadow: 0 6px 18px rgba(134, 65, 81, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .audio-toggle:hover {
+      transform: scale(1.06);
+      background: #fff6f9;
+    }
+
+    .audio-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .audio-toggle svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .audio-toggle.is-muted {
+      color: var(--dusty-rose);
+      opacity: 0.85;
+    }
+
+    .audio-toggle .icon-off { display: none; }
+    .audio-toggle.is-muted .icon-on { display: none; }
+    .audio-toggle.is-muted .icon-off { display: block; }
+
+    /* ==========================================================================
+       5. TELA 1 — O OVINHO (SEM CARTÃO / SEM FUNDO, LIMPO E CENTRALIZADO)
+       ========================================================================== */
+    .egg-clean-wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 12px;
+    }
+
+    .egg-stage {
+      position: relative;
+      width: 250px;
+      height: 265px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .egg-button {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      width: 245px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      transition: transform 0.25s ease;
+    }
+
+    .egg-button:focus-visible {
+      outline: 3px solid var(--pink-accent);
+      outline-offset: 6px;
+      border-radius: 24px;
+    }
+
+    .egg-button:hover:not(.is-hatching) {
+      transform: scale(1.04);
+    }
+
+    .egg-svg {
+      width: 245px;
+      height: 260px;
+      overflow: visible;
+      filter: drop-shadow(0 14px 22px rgba(159, 105, 120, 0.22));
+    }
+
+    .egg-whole {
+      transform-origin: 130px 214px;
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    .egg-button.step-wobble .egg-whole {
+      animation: eggWobble 0.68s ease-in-out 2;
+    }
+
+    .crack-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      opacity: 0;
+      transition: stroke-dashoffset 0.65s ease-out, opacity 0.2s ease;
+    }
+
+    .egg-button.step-crack .crack-line {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+
+    .egg-top {
+      transform-origin: 185px 136px;
+      transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.6s ease 0.22s;
+    }
+
+    .egg-button.step-open .egg-top {
+      transform: translate(18px, -64px) rotate(35deg);
+      opacity: 0;
+    }
+
+    .egg-button.step-open .crack-line {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .chick-group {
+      transform-origin: 130px 165px;
+      opacity: 0;
+      transform: translateY(42px) scale(0.76);
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .egg-button.step-open .chick-group {
+      opacity: 1;
+      transform: translateY(-10px) scale(1);
+    }
+
+    .chick-wing-left,
+    .chick-wing-right {
+      transform-origin: center;
+    }
+
+    .egg-button.step-open .chick-wing-left {
+      animation: wingWaveLeft 0.55s ease-in-out 0.32s 3;
+    }
+
+    .egg-button.step-open .chick-wing-right {
+      animation: wingWaveRight 0.55s ease-in-out 0.32s 3;
+    }
+
+    /* Partículas (flores, corações e estrelinhas) */
+    .particles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .particle {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3);
+      will-change: transform, opacity;
+    }
+
+    .particles-layer.is-bursting .particle {
+      animation: particleFloat 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .egg-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 5vw, 1.72rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--brown-dark);
+      max-width: 340px;
+      margin: 4px auto 18px;
+      line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .egg-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      background: rgba(255, 252, 246, 0.92);
+      color: var(--rose-berry);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-pink-border);
+      box-shadow: 0 8px 20px rgba(134, 65, 81, 0.14);
+      animation: softPulse 2.2s ease-in-out infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    .egg-hint.is-hidden {
+      opacity: 0;
+      animation: none;
+    }
+
+    /* ==========================================================================
+       6. MOLDURA DO CONVITE (CREME + BORDA DOURADA + LAÇOS ROSA + FLORES)
+       ========================================================================== */
+    .invite-shell {
+      position: relative;
+      width: 100%;
+      max-width: 495px;
+      padding: 24px 10px 28px;
+    }
+
+    .invite-card {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg) 100%);
+      border-radius: 34px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--card-gold);
+      padding: 54px 24px 46px;
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    /* Moldura interna dupla dourada delicada */
+    .invite-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 26px;
+      border: 1.5px solid var(--card-gold-light);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .invite-card::after {
+      content: '';
+      position: absolute;
+      inset: 13px;
+      border-radius: 22px;
+      border: 1px dashed rgba(216, 183, 120, 0.45);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Laços de cetim rosa no topo e na base */
+    .card-bow-top,
+    .card-bow-bottom {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 138px;
+      height: 62px;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 5px 8px rgba(134, 65, 81, 0.18));
+    }
+
+    .card-bow-top { top: -26px; }
+    .card-bow-bottom { bottom: -30px; }
+
+    /* Cantoneiras florais */
+    .corner-floral {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .corner-tl { top: -16px; left: -16px; }
+    .corner-tr { top: -16px; right: -16px; transform: scaleX(-1); }
+    .corner-bl { bottom: -16px; left: -16px; transform: scaleY(-1); }
+    .corner-br { bottom: -16px; right: -16px; transform: scale(-1, -1); }
+
+    .card-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    /* Divisor delicado com coração vazado rosa no centro */
+    .hearts-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      width: 88%;
+    }
+
+    .hearts-divider::before,
+    .hearts-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196, 152, 122, 0.55), transparent);
+    }
+
+    /* ==========================================================================
+       7. TELA 2 — CONVITE PRINCIPAL
+       ========================================================================== */
+    .invite-kicker {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 2px;
+    }
+
+    .invite-title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .invite-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 6.2vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--brown-dark);
+      text-transform: uppercase;
+    }
+
+    .invite-name {
+      font-family: var(--font-script);
+      font-size: clamp(4.3rem, 18vw, 5.8rem);
+      font-weight: 400;
+      color: var(--rose-berry);
+      line-height: 0.94;
+      margin: 4px 0 12px;
+      text-shadow: 0 2px 10px rgba(210, 84, 117, 0.14);
+    }
+
+    /* Espaço reservado para os patinhos que serão adicionados posteriormente */
+    .ducks-slot {
+      width: 100%;
+      max-width: 360px;
+      margin: 4px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Faixa de fita rosa costurada */
+    .ribbon-banner-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 16px;
+      max-width: 96%;
+    }
+
+    .ribbon-banner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #fee7ee 0%, #fad3df 100%);
+      border: 1.5px solid #e6a8ba;
+      border-radius: 6px;
+      padding: 9px 22px;
+      box-shadow: 0 4px 10px rgba(134, 65, 81, 0.1);
+    }
+
+    .ribbon-banner::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed rgba(210, 84, 117, 0.32);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .invite-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.06rem, 4vw, 1.22rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brown-dark);
+      line-height: 1.2;
+    }
+
+    /* Data e Horário lado a lado com ícones rosa */
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+      padding: 4px 2px;
+    }
+
+    .event-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .event-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .event-icon {
+      width: 30px;
+      height: 30px;
+      color: var(--pink-accent);
+      flex-shrink: 0;
+    }
+
+    .micro-label {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown-soft);
+      margin-bottom: 1px;
+    }
+
+    .event-date-val {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 3.8vw, 1.28rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.18;
+    }
+
+    .event-time-val {
+      font-family: var(--font-serif);
+      font-size: clamp(1.42rem, 5vw, 1.68rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.1;
+    }
+
+    .event-v-line {
+      width: 1px;
+      height: 48px;
+      background: rgba(196, 152, 122, 0.45);
+    }
+
+    /* Local */
+    .location-block {
+      margin-bottom: 20px;
+    }
+
+    .location-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .location-pin-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--pink-accent);
+      flex-shrink: 0;
+    }
+
+    .location-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 4.6vw, 1.44rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 3px;
+    }
+
+    .location-address {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--brown-soft);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       8. CONTAGEM REGRESSIVA
+       ========================================================================== */
+    .countdown-box {
+      background: linear-gradient(180deg, rgba(246, 220, 226, 0.36) 0%, rgba(251, 240, 182, 0.28) 100%);
+      border: 1.5px solid rgba(224, 182, 192, 0.72);
+      border-radius: 18px;
+      padding: 16px 12px 18px;
+      margin: 18px 0 22px;
+    }
+
+    .countdown-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 4.2vw, 1.36rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--rose-berry);
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cd-item {
+      background: var(--card-bg-top);
+      border: 1px solid var(--card-pink-border);
+      border-radius: 14px;
+      padding: 9px 4px;
+      box-shadow: 0 3px 10px rgba(134, 65, 81, 0.06);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 5.4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      margin-top: 3px;
+    }
+
+    .countdown-finished {
+      display: none;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--rose-berry);
+      padding: 8px 6px;
+    }
+
+    .countdown-box.is-finished .countdown-grid {
+      display: none;
+    }
+
+    .countdown-box.is-finished .countdown-finished {
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. BOTÕES DE AÇÃO
+       ========================================================================== */
+    .actions-row {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #de6685 0%, #c44768 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(210, 84, 117, 0.34);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #fbf0b6 0%, #f6e08d 100%);
+      color: var(--brown-dark);
+      border: 1.5px solid #e6cd75;
+      box-shadow: 0 6px 16px rgba(212, 180, 82, 0.22);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(212, 180, 82, 0.32);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--rose-berry);
+      border: 1.5px solid var(--card-pink-border);
+      box-shadow: 0 4px 12px rgba(134, 65, 81, 0.08);
+    }
+
+    .btn-outline:hover {
+      background: #fff7fa;
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--dusty-rose);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background-color: rgba(246, 220, 226, 0.5);
+      color: var(--rose-berry);
+    }
+
+    /* ==========================================================================
+       10. TELA 3 — SUGESTÃO DE PRESENTES
+       ========================================================================== */
+    .gifts-kicker {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--brown-dark);
+      margin-bottom: 2px;
+    }
+
+    .gifts-script-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.85rem, 11.5vw, 3.6rem);
+      font-weight: 400;
+      color: var(--rose-berry);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .gifts-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-style: italic;
+      color: var(--brown-soft);
+      margin-bottom: 16px;
+    }
+
+    .sizes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .size-option {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(224, 182, 192, 0.65);
+      border-radius: 18px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .size-option:hover,
+    .size-option.is-selected {
+      border-color: var(--rose-berry);
+      box-shadow: 0 6px 16px rgba(134, 65, 81, 0.11);
+      transform: translateY(-1px);
+    }
+
+    .size-circle {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid #e2c2cb;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+    }
+
+    .size-circle-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .size-p .size-circle-inner { background-color: var(--size-p-bg); }
+    .size-m .size-circle-inner { background-color: var(--size-m-bg); }
+    .size-g .size-circle-inner { background-color: var(--size-g-bg); }
+
+    .size-circle-tag {
+      font-family: var(--font-serif);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brown-soft);
+      margin-bottom: 1px;
+    }
+
+    .size-circle-letter {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+    }
+
+    .size-desc-top {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-style: italic;
+      color: var(--brown-soft);
+      line-height: 1.15;
+    }
+
+    .size-desc-main {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      line-height: 1.2;
+    }
+
+    .size-desc-sub {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--rose-berry);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .mimos-title {
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--dusty-rose);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 14px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .cat-block h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--dusty-rose);
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      white-space: nowrap;
+    }
+
+    .cat-block h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(159, 115, 125, 0.25);
+    }
+
+    .cat-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-block li {
+      position: relative;
+      padding-left: 18px;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--brown-dark);
+      line-height: 1.28;
+    }
+
+    .cat-block li::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 0.42em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbd35b;
+      box-shadow: 0 0 0 3px rgba(251, 211, 91, 0.34);
+    }
+
+    .gifts-footer-note {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-style: italic;
+      color: var(--brown-soft);
+      line-height: 1.45;
+      margin: 8px auto 14px;
+      max-width: 390px;
+    }
+
+    .signature-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .signature-text {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 7.5vw, 2.4rem);
+      color: var(--rose-berry);
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       11. KEYFRAMES
+       ========================================================================== */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.1deg); }
+    }
+
+    @keyframes eggWobble {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(-7deg); }
+      40% { transform: rotate(7deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes wingWaveLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    @keyframes wingWaveRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes particleFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot));
+      }
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 390px) {
+      .invite-card {
+        padding: 46px 16px 38px;
+      }
+
+      .corner-floral {
+        width: 96px;
+        height: 96px;
+      }
+
+      .card-bow-top,
+      .card-bow-bottom {
+        width: 116px;
+        height: 52px;
+      }
+
+      .event-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .event-v-line {
+        width: 48%;
+        height: 1px;
+        margin: 0 auto;
+      }
+
+      .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .screen {
+        padding: 34px 20px 48px;
+      }
+
+      .invite-card {
+        padding: 58px 36px 48px;
+      }
+
+      .actions-row {
+        flex-direction: row;
+      }
+    }
+
+    /* ==========================================================================
+       13. ACESSIBILIDADE — REDUÇÃO DE MOVIMENTO
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .screen, .egg-top, .chick-group, .crack-line, .btn {
+        transition-duration: 0.01ms !important;
+      }
+      .egg-whole, .egg-hint,
+      .egg-button.step-wobble .egg-whole,
+      .egg-button.step-open .chick-wing-left,
+      .egg-button.step-open .chick-wing-right,
+      .particles-layer.is-bursting .particle {
+        animation: none !important;
+      }
+    }
+
+
+    /* Identidade visual refinada com os elementos florais enviados */
+    .invite-shell {
+      max-width: 540px;
+      padding: 34px 12px 48px;
+    }
+
+    .invite-card {
+      border-radius: 38px;
+      padding: 68px 26px 104px;
+      background: linear-gradient(180deg, #fffdf7 0%, #fffaf0 100%);
+      border-color: #d9b77c;
+      box-shadow: 0 20px 48px rgba(126, 77, 63, 0.14), 0 5px 16px rgba(184, 112, 128, 0.08);
+    }
+
+    .invite-card::before { inset: 9px; border-radius: 30px; }
+    .invite-card::after { inset: 15px; border-radius: 25px; }
+
+    .card-bow-top,
+    .card-bow-bottom {
+      position: absolute;
+      left: 50%;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 7;
+      filter: drop-shadow(0 5px 7px rgba(116, 64, 71, 0.16));
+    }
+
+    .card-bow-top {
+      top: -36px;
+      width: 154px;
+      transform: translateX(-50%);
+    }
+
+    .card-bow-bottom {
+      bottom: -42px;
+      width: 166px;
+      transform: translateX(-50%);
+    }
+
+    .corner-floral {
+      position: absolute;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 4px 5px rgba(104, 78, 45, 0.09));
+    }
+
+    .corner-tl { top: -13px; left: -17px; width: 112px; transform: none; }
+    .corner-tr { top: -13px; right: -17px; width: 112px; transform: none; }
+    .corner-bl { bottom: -17px; left: -18px; width: 174px; transform: none; }
+    .corner-br { bottom: -17px; right: -18px; width: 174px; transform: none; }
+
+    .invite-title { letter-spacing: 0.12em; }
+    .invite-name { margin-bottom: 7px; }
+
+    /* Patinhos em linha, com movimento sutil sem sair da posição */
+    .ducks-slot {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 408px;
+      height: clamp(154px, 43vw, 224px);
+      margin: 4px auto 7px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0;
+      overflow: visible;
+    }
+
+    .duck-button {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex: 0 0 29%;
+      height: 88%;
+      min-width: 0;
+      padding: 0 1px;
+      margin: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transform: translate(0, 0) rotate(0);
+      opacity: 1;
+      transition: transform 650ms cubic-bezier(.22,.8,.25,1), opacity 380ms ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .duck--center { flex-basis: 36%; height: 100%; z-index: 2; }
+    .duck--right { flex-basis: 29%; }
+
+    .duck-button img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 3px rgba(115, 78, 41, 0.09));
+      transform-origin: 50% 88%;
+      animation: duckIdle 2.9s ease-in-out infinite;
+    }
+
+    .duck--left img { animation-delay: -0.9s; }
+    .duck--center img { animation-delay: -1.7s; }
+    .duck--right img { animation-delay: -0.25s; }
+
+    .duck-button:hover img { filter: drop-shadow(0 6px 5px rgba(115, 78, 41, 0.14)); }
+    .duck-button:focus-visible { outline: 2px dashed #d87591; outline-offset: -3px; }
+    .duck-button.is-tapped img { animation: duckTap 360ms ease both; }
+
+    @keyframes duckIdle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.3deg); }
+    }
+
+    @keyframes duckTap {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-8px) scale(1.035) rotate(-2deg); }
+      70% { transform: translateY(1px) scale(.985) rotate(1deg); }
+    }
+
+    /* Entrada da mamãe e saída temporária dos três filhotes */
+    .mother-duck {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: -2%;
+      width: 38%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 22px) scale(.78);
+      filter: drop-shadow(0 5px 5px rgba(116, 64, 45, 0.11));
+      transition: opacity 360ms ease, transform 620ms cubic-bezier(.2,.85,.25,1);
+    }
+
+    .ducks-slot.is-family .mother-duck {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .ducks-slot.is-family .duck-button { pointer-events: none; }
+    .ducks-slot.is-family .duck--left { transform: translate(-130%, 55px) rotate(-17deg); opacity: 0; }
+    .ducks-slot.is-family .duck--center { transform: translateY(-135%) scale(.72); opacity: 0; }
+    .ducks-slot.is-family .duck--right { transform: translate(130%, 55px) rotate(17deg); opacity: 0; }
+
+    .ribbon-banner-wrap { margin-top: 7px; }
+
+    @media (max-width: 420px) {
+      .invite-shell { padding: 30px 10px 42px; }
+      .invite-card { padding: 62px 18px 94px; border-radius: 32px; }
+      .corner-tl, .corner-tr { width: 91px; top: -8px; }
+      .corner-bl, .corner-br { width: 138px; bottom: -12px; }
+      .card-bow-top { width: 132px; top: -31px; }
+      .card-bow-bottom { width: 142px; bottom: -36px; }
+      .ducks-slot { height: clamp(142px, 47vw, 184px); }
+      .duck--left, .duck--right { flex-basis: 30%; }
+      .duck--center { flex-basis: 36%; }
+      .mother-duck { width: 42%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .duck-button img { animation: none !important; }
+      .duck-button, .mother-duck { transition-duration: .01ms !important; }
+    }
+
+  
+
+    
+
+    
+
+    /* Refinamento de acabamento: enfeites inteiros, proporcionais e sem cortes */
+    .invite-card { overflow: visible; }
+    .card-bow-top {
+      top: -23px !important; width: 126px !important; max-width: 43%;
+      height: auto !important; object-fit: contain !important;
+      left: 50%; transform: translateX(-50%);
+    }
+    .card-bow-bottom {
+      bottom: -23px !important; width: 132px !important; max-width: 45%;
+      height: auto !important; object-fit: contain !important;
+      left: 50%; transform: translateX(-50%);
+    }
+    .corner-floral {
+      width: 92px !important; height: 92px !important;
+      object-fit: contain !important; z-index: 4;
+      filter: drop-shadow(0 3px 4px rgba(104,78,45,.08));
+    }
+    .corner-tl { top: 10px !important; left: 10px !important; right:auto !important; bottom:auto !important; transform:none !important; }
+    .corner-tr { top: 10px !important; right: 10px !important; left:auto !important; bottom:auto !important; transform:scaleX(-1) !important; }
+    .corner-bl { bottom: 10px !important; left: 10px !important; top:auto !important; right:auto !important; transform:rotate(180deg) !important; }
+    .corner-br { bottom: 10px !important; right: 10px !important; top:auto !important; left:auto !important; transform:scaleX(-1) rotate(180deg) !important; }
+    .mother-duck {
+      width: 62% !important; height: 118% !important; bottom: -6% !important;
+      object-fit: contain !important; object-position: center bottom !important;
+      transform: translate(-50%, 20px) scale(.82) !important;
+    }
+    .ducks-slot.is-family .mother-duck { transform: translate(-50%, 0) scale(1) !important; }
+    @media (max-width: 420px) {
+      .card-bow-top { width: 112px !important; top: -21px !important; }
+      .card-bow-bottom { width: 118px !important; bottom: -21px !important; }
+      .corner-floral { width: 78px !important; height: 78px !important; }
+      .corner-tl, .corner-tr { top: 10px !important; }
+      .corner-bl, .corner-br { bottom: 10px !important; }
+      .mother-duck { width: 66% !important; height: 122% !important; bottom: -8% !important; }
+    }
+
+
+
+    /* ASSINATURA DA CRIADORA — abertura com a mesma estampa xadrez rosa do convite */
+    #brandIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+      background-color: var(--gingham-base);
+      background-image:
+        linear-gradient(90deg, var(--gingham-pink) 50%, transparent 50%),
+        linear-gradient(var(--gingham-pink) 50%, transparent 50%);
+      background-size: 36px 36px;
+      background-attachment: fixed;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    #brandIntro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(255,250,241,.5) 0%, rgba(255,250,241,.12) 56%, transparent 82%);
+    }
+
+    .brand-signature {
+      position: relative;
+      z-index: 1;
+      width: min(88vw, 390px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 34px 24px 30px;
+      text-align: center;
+      border: 1.5px solid var(--card-gold);
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,253,247,.97) 0%, rgba(255,250,241,.96) 100%);
+      box-shadow: 0 18px 44px rgba(134,65,81,.16), 0 4px 12px rgba(134,65,81,.08);
+      animation: brandIntroIn .9s ease both;
+    }
+
+    .brand-signature::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(210,84,117,.34);
+      border-radius: 23px;
+      pointer-events: none;
+    }
+
+    .brand-credit {
+      color: var(--rose-berry);
+      font-family: var(--font-sans);
+      font-size: clamp(10px, 2.8vw, 13px);
+      font-weight: 700;
+      letter-spacing: .19em;
+      line-height: 1.6;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .brand-signature img {
+      position: relative;
+      display: block;
+      width: min(86%, 310px);
+      max-height: 25vh;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(126,66,83,.12));
+    }
+
+    .brand-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: #e89ab0;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .brand-divider::before,
+    .brand-divider::after {
+      content: '';
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e8bdc7);
+    }
+    .brand-divider::after { transform: rotate(180deg); }
+
+    #brandIntro.brand-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes brandIntroIn {
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 360px) {
+      .brand-signature { padding: 28px 18px 24px; gap: 12px; }
+      .brand-signature img { width: min(90%, 270px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-signature { animation: none !important; }
+      #brandIntro { transition-duration: .01ms !important; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ASSINATURA DA CRIADORA: abertura com fundo xadrez rosa do convite -->
+  <section id="brandIntro" aria-label="Feito com carinho por Cassia Guimaraes">
+    <div class="brand-signature">
+      <span class="brand-credit">FEITO COM CARINHO POR</span>
+      <span class="brand-divider" aria-hidden="true">♥</span>
+      <img src="assets/logo-cassia-rose.png" alt="Cassia Guimaraes — Social Media | Storymaker" />
+    </div>
+  </section>
+
+
+  <!-- Botão flutuante discreto para ligar/desligar os efeitos sonoros -->
+  <button id="btn-audio-toggle" class="audio-toggle" type="button" aria-label="Desligar música e efeitos sonoros" title="Som ligado">
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+  <audio id="quack-sfx" src="assets/quack.mp3" preload="auto"></audio>
+  <!-- Música instrumental: o playback é preparado no toque do ovinho e ganha volume quando ele se abre. -->
+  <audio id="background-music" src="assets/musica-convite.mp3" preload="auto" loop></audio>
+
+  <!-- ========================================================================
+       SÍMBOLOS SVG REUTILIZÁVEIS (LAÇO DE CETIM ROSA + CANTONEIRAS FLORAIS)
+       ======================================================================== -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="bowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fccad8" />
+        <stop offset="50%" stop-color="#f299b3" />
+        <stop offset="100%" stop-color="#da7292" />
+      </linearGradient>
+      <linearGradient id="bowTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f5a7be" />
+        <stop offset="100%" stop-color="#d87090" />
+      </linearGradient>
+
+      <!-- Laço de cetim rosa para o topo e a base do cartão -->
+      <g id="satin-bow">
+        <path d="M62,32 L38,60 L50,55 L58,62 L70,36 Z" fill="url(#bowTailGrad)" stroke="#c76080" stroke-width="0.9" />
+        <path d="M88,32 L112,60 L100,55 L92,62 L80,36 Z" fill="url(#bowTailGrad)" stroke="#c76080" stroke-width="0.9" />
+        <path d="M72,28 C52,6 16,6 14,26 C12,44 46,48 72,34 Z" fill="url(#bowGrad)" stroke="#c76080" stroke-width="1" />
+        <path d="M65,28 C48,18 28,20 24,28 C34,34 52,34 65,31 Z" fill="#c96484" opacity="0.28" />
+        <path d="M60,21 C44,13 28,15 24,21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+        <path d="M78,28 C98,6 134,6 136,26 C138,44 104,48 78,34 Z" fill="url(#bowGrad)" stroke="#c76080" stroke-width="1" />
+        <path d="M85,28 C102,18 122,20 126,28 C116,34 98,34 85,31 Z" fill="#c96484" opacity="0.28" />
+        <path d="M90,21 C106,13 122,15 126,21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+        <rect x="66" y="21" width="18" height="17" rx="6" fill="url(#bowGrad)" stroke="#c76080" stroke-width="1" />
+        <path d="M70,25 L80,25" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+      </g>
+
+      <!-- Cantoneira floral aquarela (margaridas brancas, flores rosa e folhas verde-oliva) -->
+      <g id="floral-corner">
+        <path d="M22,94 C6,78 10,50 30,42 C32,62 30,78 22,94 Z" fill="#b4c47e" stroke="#8fa15c" stroke-width="0.9" />
+        <path d="M94,22 C78,6 50,10 42,30 C62,32 78,30 94,22 Z" fill="#a8ba72" stroke="#879955" stroke-width="0.9" />
+        <path d="M12,110 C5,94 12,78 26,74 C27,89 22,102 12,110 Z" fill="#c2d091" stroke="#96a863" stroke-width="0.8" />
+        <path d="M110,12 C94,5 78,12 74,26 C89,27 102,22 110,12 Z" fill="#c2d091" stroke="#96a863" stroke-width="0.8" />
+        <path d="M62,56 C48,54 40,62 42,72 C52,70 60,64 62,56 Z" fill="#b4c47e" stroke="#8fa15c" stroke-width="0.8" />
+
+        <!-- Margarida branca grande -->
+        <g transform="translate(36,36)">
+          <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#fffdf8" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="0" cy="18" rx="8" ry="13" fill="#fffdf8" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="-18" cy="0" rx="13" ry="8" fill="#fffdf8" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="18" cy="0" rx="13" ry="8" fill="#fffdf8" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="-13" cy="-13" rx="8" ry="12.5" transform="rotate(-45 -13 -13)" fill="#fffaf0" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="13" cy="13" rx="8" ry="12.5" transform="rotate(-45 13 13)" fill="#fffaf0" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="13" cy="-13" rx="8" ry="12.5" transform="rotate(45 13 -13)" fill="#fffaf0" stroke="#e4d6c8" stroke-width="0.9" />
+          <ellipse cx="-13" cy="13" rx="8" ry="12.5" transform="rotate(45 -13 13)" fill="#fffaf0" stroke="#e4d6c8" stroke-width="0.9" />
+          <circle cx="0" cy="0" r="8.5" fill="#f7c852" stroke="#dfaa34" stroke-width="1" />
+          <circle cx="-2.4" cy="-2.4" r="2.4" fill="#fff6cc" />
+        </g>
+
+        <!-- Flor rosa superior -->
+        <g transform="translate(76,26)">
+          <circle cx="0" cy="-10" r="7.5" fill="#f7b2c6" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="9.5" cy="-3" r="7.5" fill="#fbc5d5" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="6" cy="8" r="7.5" fill="#f7b2c6" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="-6" cy="8" r="7.5" fill="#fbc5d5" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="-9.5" cy="-3" r="7.5" fill="#f7b2c6" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="0" cy="0" r="5.2" fill="#f7c852" />
+        </g>
+
+        <!-- Flor rosa lateral -->
+        <g transform="translate(26,76)">
+          <circle cx="0" cy="-10" r="7.5" fill="#f7b2c6" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="9.5" cy="-3" r="7.5" fill="#fbc5d5" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="6" cy="8" r="7.5" fill="#f7b2c6" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="-6" cy="8" r="7.5" fill="#fbc5d5" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="-9.5" cy="-3" r="7.5" fill="#f7b2c6" stroke="#de8ea6" stroke-width="0.8" />
+          <circle cx="0" cy="0" r="5.2" fill="#f7c852" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ========================================================================
+       TELA 1 — ABERTURA INTERATIVA: O OVINHO (SEM CARTÃO / SEM FUNDO)
+       ======================================================================== -->
+  <section id="screen-egg" class="screen is-active is-visible" aria-label="Abertura interativa do convite">
+    <main class="egg-clean-wrap">
+      <div class="egg-stage">
+        <!-- Partículas delicadas (flores, corações e estrelinhas) -->
+        <div id="particles-layer" class="particles-layer" aria-hidden="true">
+          <span class="particle" style="--tx:-86px; --ty:-76px; --rot:-25deg; --delay:0.05s;">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#f39eb9"/></svg>
+          </span>
+          <span class="particle" style="--tx:88px; --ty:-72px; --rot:28deg; --delay:0.08s;">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#f7cf59"/></svg>
+          </span>
+          <span class="particle" style="--tx:-94px; --ty:-10px; --rot:-40deg; --delay:0.12s;">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="12" cy="6" r="4" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.8"/>
+              <circle cx="17.5" cy="10" r="4" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.8"/>
+              <circle cx="15.5" cy="16.5" r="4" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.8"/>
+              <circle cx="8.5" cy="16.5" r="4" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.8"/>
+              <circle cx="6.5" cy="10" r="4" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.8"/>
+              <circle cx="12" cy="12" r="3.2" fill="#fbd75b"/>
+            </svg>
+          </span>
+          <span class="particle" style="--tx:94px; --ty:-10px; --rot:35deg; --delay:0.1s;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#f7b9cb"/></svg>
+          </span>
+          <span class="particle" style="--tx:-44px; --ty:-106px; --rot:-18deg; --delay:0.06s;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="#fde073"/></svg>
+          </span>
+          <span class="particle" style="--tx:46px; --ty:-104px; --rot:22deg; --delay:0.14s;">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="12" cy="6" r="4" fill="#f7b9cb"/><circle cx="17.5" cy="10" r="4" fill="#fac8d7"/>
+              <circle cx="15.5" cy="16.5" r="4" fill="#f7b9cb"/><circle cx="8.5" cy="16.5" r="4" fill="#fac8d7"/>
+              <circle cx="6.5" cy="10" r="4" fill="#f7b9cb"/><circle cx="12" cy="12" r="3" fill="#fbd75b"/>
+            </svg>
+          </span>
+          <span class="particle" style="--tx:0px; --ty:-116px; --rot:15deg; --delay:0.09s;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#e59bb1"/></svg>
+          </span>
+        </div>
+
+        <!-- Botão interativo do ovinho -->
+        <button id="egg-button" class="egg-button" type="button" aria-label="Toque no ovinho para descobrir a surpresa">
+          <svg class="egg-svg" viewBox="0 0 260 265" aria-hidden="true">
+            <!-- Sombra e folhinhas sutis na base do ovinho -->
+            <ellipse cx="130" cy="226" rx="70" ry="13" fill="rgba(210, 145, 165, 0.28)" />
+            <path d="M72,220 C80,206 94,208 100,220" fill="#b4c47e" />
+            <path d="M188,220 C180,206 166,208 160,220" fill="#b4c47e" />
+            <g transform="translate(82,221) scale(0.55)">
+              <circle cx="0" cy="-7" r="5" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.9"/>
+              <circle cx="7" cy="-2" r="5" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.9"/>
+              <circle cx="4" cy="6" r="5" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.9"/>
+              <circle cx="-4" cy="6" r="5" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.9"/>
+              <circle cx="-7" cy="-2" r="5" fill="#ffffff" stroke="#e3d8d2" stroke-width="0.9"/>
+              <circle cx="0" cy="0" r="3.6" fill="#fbd75b"/>
+            </g>
+            <g transform="translate(178,221) scale(0.55)">
+              <circle cx="0" cy="-7" r="5" fill="#f7b9cb"/><circle cx="7" cy="-2" r="5" fill="#fac8d7"/>
+              <circle cx="4" cy="6" r="5" fill="#f7b9cb"/><circle cx="-4" cy="6" r="5" fill="#fac8d7"/>
+              <circle cx="-7" cy="-2" r="5" fill="#f7b9cb"/><circle cx="0" cy="0" r="3.6" fill="#fbd75b"/>
+            </g>
+
+            <g class="egg-whole">
+              <!-- Interior da casca -->
+              <path d="M 74 142 L 93 132 L 111 146 L 130 129 L 149 145 L 168 132 L 186 142 C 186 184, 161 214, 130 214 C 99 214, 74 184, 74 142 Z" fill="#f7e4b9" />
+
+              <!-- Patinho amarelinho fofo saindo de dentro do ovo -->
+              <g class="chick-group">
+                <path class="chick-wing-left" d="M84,138 C70,135 69,154 84,158 Z" fill="#fbd763" />
+                <path class="chick-wing-right" d="M176,138 C190,135 191,154 176,158 Z" fill="#fbd763" />
+                <ellipse cx="130" cy="148" rx="43" ry="38" fill="#fde382" />
+                <circle cx="130" cy="108" r="36" fill="#fde382" />
+                <!-- Brilho fofinho -->
+                <ellipse cx="115" cy="86" rx="14" ry="7" transform="rotate(-20 115 86)" fill="#ffffff" opacity="0.52" />
+                <!-- Topetinho enrolado -->
+                <path d="M126,72 C124,62 134,62 133,72 C137,65 144,69 138,75" fill="none" stroke="#f0c342" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Bochechas rosadas -->
+                <ellipse cx="105" cy="116" rx="7.5" ry="4.5" fill="#f79fb8" opacity="0.72" />
+                <ellipse cx="155" cy="116" rx="7.5" ry="4.5" fill="#f79fb8" opacity="0.72" />
+                <!-- Olhinhos grandes brilhantes -->
+                <circle cx="115" cy="106" r="6" fill="#2d2422" />
+                <circle cx="113" cy="103.5" r="2.2" fill="#ffffff" />
+                <circle cx="117" cy="108" r="1" fill="#ffffff" />
+                <circle cx="145" cy="106" r="6" fill="#2d2422" />
+                <circle cx="143" cy="103.5" r="2.2" fill="#ffffff" />
+                <circle cx="147" cy="108" r="1" fill="#ffffff" />
+                <!-- Biquinho -->
+                <ellipse cx="130" cy="116" rx="8.5" ry="5.5" fill="#f4a261" />
+                <path d="M124,116 Q130,120.5 136,116" fill="none" stroke="#d98138" stroke-width="1.4" stroke-linecap="round" />
+                <!-- Laço rosa no pescoço -->
+                <g transform="translate(130, 134)">
+                  <path d="M-2,2 L-9,14 L-3,11 Z" fill="#f29cb8" />
+                  <path d="M2,2 L9,14 L3,11 Z" fill="#f29cb8" />
+                  <ellipse cx="-10" cy="0" rx="10" ry="6.2" fill="#f5a6c0" stroke="#df83a2" stroke-width="1" />
+                  <ellipse cx="10" cy="0" rx="10" ry="6.2" fill="#f5a6c0" stroke="#df83a2" stroke-width="1" />
+                  <circle cx="0" cy="0" r="4.5" fill="#e78aa8" />
+                </g>
+              </g>
+
+              <!-- Metade inferior da casca -->
+              <g class="egg-bottom">
+                <path d="M 73 142 L 93 132 L 111 146 L 130 129 L 149 145 L 168 132 L 187 142 C 188 148, 188 152, 188 156 C 188 196, 162 220, 130 220 C 98 220, 72 196, 72 156 C 72 152, 72 148, 73 142 Z"
+                      fill="#fff3c4" stroke="#e9cb85" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 80 174 Q 96 184 112 174 T 144 174 T 180 174" fill="none" stroke="#f2adc4" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
+                <circle cx="96" cy="196" r="5" fill="#f7c5d6" />
+                <circle cx="130" cy="202" r="5.5" fill="#f7c5d6" />
+                <circle cx="164" cy="196" r="5" fill="#f7c5d6" />
+              </g>
+
+              <!-- Metade superior da casca -->
+              <g class="egg-top">
+                <path d="M 73 142 C 78 98, 99 58, 130 58 C 161 58, 182 98, 187 142 L 168 132 L 149 145 L 130 129 L 111 146 L 93 132 Z"
+                      fill="#fff3c4" stroke="#e9cb85" stroke-width="2" stroke-linejoin="round" />
+                <ellipse cx="107" cy="96" rx="9" ry="20" transform="rotate(18 107 96)" fill="#ffffff" opacity="0.58" />
+                <circle cx="148" cy="92" r="5.2" fill="#f7c5d6" />
+                <circle cx="164" cy="116" r="4.5" fill="#f7c5d6" />
+                <circle cx="98" cy="118" r="4.5" fill="#f7c5d6" />
+                <path d="M126,108 C126,104 130,104 130,108 C130,104 134,104 134,108 C134,111 130,114 130,114 C130,114 126,111 126,108 Z" fill="#ee9bb6" />
+              </g>
+
+              <!-- Rachaduras animadas -->
+              <path class="crack-line" d="M 73 142 L 93 132 L 111 146 L 130 129 L 149 145 L 168 132 L 187 142"
+                    fill="none" stroke="#c89b6e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="crack-line" d="M 130 129 L 124 114 M 111 146 L 106 158 M 149 145 L 155 157"
+                    fill="none" stroke="#c89b6e" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <h1 class="egg-headline">Uma surpresa muito especial está prestes a acontecer...</h1>
+      <p id="egg-hint" class="egg-hint">
+        <span>✨</span>
+        <span>Toque no ovinho para descobrir!</span>
+      </p>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       TELA 2 — CONVITE PRINCIPAL (ESTILO DA IMAGEM DE REFERÊNCIA, SEM PATINHOS)
+       ======================================================================== -->
+  <section id="screen-invite" class="screen" aria-label="Convite principal do Chá de Bebê da Stella">
+    <div class="invite-shell">
+      <main class="invite-card">
+        <img class="card-bow-top" src="assets/bow-top.png" alt="" aria-hidden="true" />
+        <img class="card-bow-bottom" src="assets/bow-bottom.png" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-tl" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-tr" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-bl" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-br" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+
+        <div class="card-content">
+          <p class="invite-kicker">Convidamos você para o</p>
+          <div class="invite-title-row">
+            <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#eb7d97"/></svg>
+            <h2 class="invite-title">CHÁ DE BEBÊ</h2>
+            <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#eb7d97"/></svg>
+          </div>
+          <h1 class="invite-name">Stella</h1>
+
+          <!-- Três patinhos interativos: toque para ouvir o quack. A cada três toques, mamãe pata aparece. -->
+          <div id="ducks-slot" class="ducks-slot" aria-label="Três patinhos interativos">
+            <button class="duck-button duck--left" type="button" aria-label="Tocar no patinho da esquerda para ouvir o quack">
+              <img src="assets/patinho-direita.webp" alt="" draggable="false" />
+            </button>
+            <button class="duck-button duck--center" type="button" aria-label="Tocar no patinho do meio para ouvir o quack">
+              <img src="assets/patinho-centro.webp" alt="" draggable="false" />
+            </button>
+            <button class="duck-button duck--right" type="button" aria-label="Tocar no patinho com laço rosa para ouvir o quack">
+              <img src="assets/patinho-laco-rosa.webp" alt="" draggable="false" />
+            </button>
+            <img class="mother-duck" src="assets/mamae-pata.png" alt="" aria-hidden="true" />
+          </div>
+
+
+          <!-- Faixa de fita rosa costurada -->
+          <div class="ribbon-banner-wrap">
+            <div class="ribbon-banner">
+              <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#eb7d97"/></svg>
+              <p class="invite-subtitle">O patinho mais fofo está chegando!</p>
+              <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-8.4C1 9.5 2.7 5.5 6.4 5.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 3.7 0 5.4 4 3.6 7.1C19 16.5 12 21 12 21z" fill="#eb7d97"/></svg>
+            </div>
+          </div>
+
+          <!-- Data e Horário com ícones rosa -->
+          <div class="event-grid">
+            <div class="event-col">
+              <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="3" />
+                <line x1="16" y1="2.5" x2="16" y2="6" />
+                <line x1="8" y1="2.5" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <circle cx="8" cy="14" r="0.8" fill="currentColor" />
+                <circle cx="12" cy="14" r="0.8" fill="currentColor" />
+                <circle cx="16" cy="14" r="0.8" fill="currentColor" />
+                <circle cx="8" cy="17.5" r="0.8" fill="currentColor" />
+                <circle cx="12" cy="17.5" r="0.8" fill="currentColor" />
+              </svg>
+              <div class="event-text-stack">
+                <span class="micro-label">SÁBADO</span>
+                <span class="event-date-val">23 de janeiro<br />de 2027</span>
+              </div>
+            </div>
+            <div class="event-v-line" aria-hidden="true"></div>
+            <div class="event-col">
+              <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+              <div class="event-text-stack">
+                <span class="micro-label">HORÁRIO</span>
+                <span class="event-time-val">15h</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divisor com coração vazado rosa -->
+          <div class="hearts-divider" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#eb7d97" stroke-width="2" stroke-linejoin="round">
+              <path d="M12 20.5s-7-4.4-9-8.2C1.2 9.2 2.9 5.5 6.5 5.5c2 0 3.6 1.1 4.5 2.7.9-1.6 2.5-2.7 4.5-2.7 3.6 0 5.3 3.7 3.5 6.8-2 3.8-7 8.2-7 8.2z" />
+            </svg>
+          </div>
+
+          <!-- Local com pin rosa -->
+          <div class="location-block">
+            <div class="location-header">
+              <svg class="location-pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span class="micro-label">LOCAL</span>
+            </div>
+            <p class="location-name">Meu Espaço Cerimonial e Eventos</p>
+            <p class="location-address">
+              Rua Lourenço Della Nina, 475<br />
+              Jundiapeba - Mogi das Cruzes - SP
+            </p>
+          </div>
+
+          <!-- Contagem Regressiva -->
+          <section id="countdown-box" class="countdown-box" aria-label="Contagem regressiva">
+            <h3 class="countdown-title">Falta pouco para o Chá de Bebê da Stella!</h3>
+
+            <div class="countdown-grid" role="timer" aria-live="polite">
+              <div class="cd-item">
+                <span id="cd-days" class="cd-num">--</span>
+                <span class="cd-unit">Dias</span>
+              </div>
+              <div class="cd-item">
+                <span id="cd-hours" class="cd-num">--</span>
+                <span class="cd-unit">Horas</span>
+              </div>
+              <div class="cd-item">
+                <span id="cd-minutes" class="cd-num">--</span>
+                <span class="cd-unit">Minutos</span>
+              </div>
+              <div class="cd-item">
+                <span id="cd-seconds" class="cd-num">--</span>
+                <span class="cd-unit">Segundos</span>
+              </div>
+            </div>
+
+            <p id="countdown-finished" class="countdown-finished">
+              Chegou o grande dia! Estamos esperando por você!
+            </p>
+          </section>
+
+          <!-- Botões principais -->
+          <div class="actions-row">
+            <a id="btn-maps"
+               class="btn btn-primary"
+               href="https://maps.app.goo.gl/ts9aszBNpVvZHEjX9"
+               target="_blank"
+               rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.5"/>
+              </svg>
+              <span>Como chegar</span>
+            </a>
+
+            <button id="btn-gifts" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13"/>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+              </svg>
+              <span>Sugestão de presentes</span>
+            </button>
+          </div>
+
+          <button id="btn-replay" class="replay-btn" type="button">
+            <span>🥚</span>
+            <span>Ver o ovinho novamente</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TELA 3 — SUGESTÃO DE PRESENTES
+       ======================================================================== -->
+  <section id="screen-gifts" class="screen" aria-label="Sugestão de presentes">
+    <div class="invite-shell">
+      <main class="invite-card">
+        <img class="card-bow-top" src="assets/bow-top.png" alt="" aria-hidden="true" />
+        <img class="card-bow-bottom" src="assets/bow-bottom.png" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-tl" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-tr" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-bl" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+        <img class="corner-floral corner-br" src="assets/floral-corner.svg" alt="" aria-hidden="true" />
+
+        <div class="card-content">
+          <p class="gifts-kicker">Para receber a Stella com carinho</p>
+          <h2 class="gifts-script-title">Sugestão de presente</h2>
+          <p class="gifts-subtitle">À sua escolha, uma sugestão de presente:</p>
+
+          <!-- Opções de tamanho P, M e G -->
+          <div class="sizes-stack" role="list">
+            <div class="size-option size-p" role="listitem" tabindex="0">
+              <div class="size-circle" aria-hidden="true">
+                <div class="size-circle-inner">
+                  <span class="size-circle-tag">TAMANHO</span>
+                  <span class="size-circle-letter">P</span>
+                </div>
+              </div>
+              <div>
+                <span class="size-desc-top">1 pacote de</span>
+                <span class="size-desc-main">fraldas tamanho P</span>
+                <span class="size-desc-sub">+ um mimo à sua escolha.</span>
+              </div>
+            </div>
+
+            <div class="size-option size-m" role="listitem" tabindex="0">
+              <div class="size-circle" aria-hidden="true">
+                <div class="size-circle-inner">
+                  <span class="size-circle-tag">TAMANHO</span>
+                  <span class="size-circle-letter">M</span>
+                </div>
+              </div>
+              <div>
+                <span class="size-desc-top">1 pacote de</span>
+                <span class="size-desc-main">fraldas tamanho M</span>
+                <span class="size-desc-sub">+ um mimo à sua escolha.</span>
+              </div>
+            </div>
+
+            <div class="size-option size-g" role="listitem" tabindex="0">
+              <div class="size-circle" aria-hidden="true">
+                <div class="size-circle-inner">
+                  <span class="size-circle-tag">TAMANHO</span>
+                  <span class="size-circle-letter">G</span>
+                </div>
+              </div>
+              <div>
+                <span class="size-desc-top">1 pacote de</span>
+                <span class="size-desc-main">fraldas tamanho G</span>
+                <span class="size-desc-sub">+ um mimo à sua escolha.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hearts-divider" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#eb7d97" stroke-width="2" stroke-linejoin="round">
+              <path d="M12 20.5s-7-4.4-9-8.2C1.2 9.2 2.9 5.5 6.5 5.5c2 0 3.6 1.1 4.5 2.7.9-1.6 2.5-2.7 4.5-2.7 3.6 0 5.3 3.7 3.5 6.8-2 3.8-7 8.2-7 8.2z" />
+            </svg>
+          </div>
+
+          <h3 class="mimos-title">IDEIAS DE MIMO</h3>
+
+          <!-- 4 categorias em 2 colunas -->
+          <div class="categories-grid">
+            <article class="cat-block">
+              <h3>ROUPINHAS</h3>
+              <ul>
+                <li>Body</li>
+                <li>Macacão ou pagão</li>
+                <li>Calça com pé</li>
+                <li>Meias</li>
+                <li>Touca</li>
+                <li>Luvinhas</li>
+              </ul>
+            </article>
+
+            <article class="cat-block">
+              <h3>SONECA E CONFORTO</h3>
+              <ul>
+                <li>Cueiro</li>
+                <li>Fralda de pano</li>
+                <li>Manta</li>
+                <li>Naninha</li>
+                <li>Babador</li>
+                <li>Toalha de boca</li>
+              </ul>
+            </article>
+
+            <article class="cat-block">
+              <h3>BANHO E HIGIENE</h3>
+              <ul>
+                <li>Toalha de banho</li>
+                <li>Sabonete líquido</li>
+                <li>Shampoo e condicionador</li>
+                <li>Hidratante ou óleo</li>
+                <li>Cotonetes e algodão</li>
+                <li>Lenço umedecido</li>
+              </ul>
+            </article>
+
+            <article class="cat-block">
+              <h3>CUIDADOS DO BEBÊ</h3>
+              <ul>
+                <li>Chupeta</li>
+                <li>Mamadeira</li>
+                <li>Pomada para assaduras</li>
+                <li>Tesourinha de unhas</li>
+                <li>Escova e pente macios</li>
+                <li>Aspirador nasal</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="gifts-footer-note">
+            Quer levar outra coisa? Fique à vontade, simples ou especial. O mais importante é o carinho, sem compromisso com valores.
+          </p>
+
+          <div class="signature-row">
+            <span class="signature-text">Com carinho, mamãe e papai.</span>
+          </div>
+
+          <button id="btn-back" class="btn btn-outline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"/>
+              <path d="M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Voltar ao convite</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO — EFEITOS SONOROS, OVINHO, NAVEGAÇÃO E CONTADOR
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         CONFIGURAÇÕES EDITÁVEIS DO EVENTO
+         ---------------------------------------------------------------------- */
+      const EVENT_CONFIG = {
+        // 23 de janeiro de 2027 às 15h00 — Horário de Brasília (UTC-3)
+        targetDateISO: '2027-01-23T15:00:00-03:00',
+        mapsUrl: 'https://maps.app.goo.gl/ts9aszBNpVvZHEjX9'
+      };
+
+      /* ----------------------------------------------------------------------
+         REFERÊNCIAS DE ELEMENTOS
+         ---------------------------------------------------------------------- */
+      const screens = {
+        egg: document.getElementById('screen-egg'),
+        invite: document.getElementById('screen-invite'),
+        gifts: document.getElementById('screen-gifts')
+      };
+
+      const eggButton = document.getElementById('egg-button');
+      const eggHint = document.getElementById('egg-hint');
+      const particlesLayer = document.getElementById('particles-layer');
+
+      const btnMaps = document.getElementById('btn-maps');
+      const btnGifts = document.getElementById('btn-gifts');
+      const btnBack = document.getElementById('btn-back');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnAudioToggle = document.getElementById('btn-audio-toggle');
+      const quackAudio = document.getElementById('quack-sfx');
+      const backgroundMusic = document.getElementById('background-music');
+      const ducksSlot = document.getElementById('ducks-slot');
+      const duckButtons = document.querySelectorAll('.duck-button');
+      const sizeOptions = document.querySelectorAll('.size-option');
+
+      const countdownBox = document.getElementById('countdown-box');
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+
+
+      /* Assinatura inicial da criadora: entra antes do ovinho e some suavemente. */
+      const brandIntro = document.getElementById('brandIntro');
+      if (brandIntro) {
+        window.setTimeout(() => {
+          brandIntro.classList.add('brand-leaving');
+          window.setTimeout(() => brandIntro.remove(), 700);
+        }, 2300);
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isHatching = false;
+      let hatchTimers = [];
+
+      /* ----------------------------------------------------------------------
+         EFEITOS SONOROS + MÚSICA DE FUNDO
+         ---------------------------------------------------------------------- */
+      const SoundFX = (function () {
+        let ctx = null;
+        let isMuted = false;
+        let musicRequested = false;
+        let musicFadeFrame = null;
+        const MUSIC_VOLUME = 0.32;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              ctx = new AudioCtx();
+            }
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(freq, duration, options = {}) {
+          if (isMuted || !freq) return;
+          const ac = ensureContext();
+          if (!ac) return;
+
+          const now = ac.currentTime + (options.delay || 0);
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+
+          osc.type = options.type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          if (options.slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(options.slideTo, now + duration);
+          }
+
+          const vol = options.volume || 0.08;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ac.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        }
+
+        function playEggTap() {
+          playTone(280, 0.08, { type: 'triangle', slideTo: 180, volume: 0.1 });
+          playTone(320, 0.07, { type: 'triangle', slideTo: 210, volume: 0.08, delay: 0.22 });
+        }
+
+        function playEggCrack() {
+          if (isMuted) return;
+          const ac = ensureContext();
+          if (!ac) return;
+
+          // Ruído curto filtrado simulando "crec-crec" da casca rachando
+          [0, 0.16, 0.34].forEach((offset) => {
+            const bufferSize = ac.sampleRate * 0.06;
+            const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+            }
+            const noise = ac.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ac.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1800 + offset * 600;
+
+            const gain = ac.createGain();
+            gain.gain.value = 0.16;
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ac.destination);
+            noise.start(ac.currentTime + offset);
+          });
+        }
+
+        function playHatchMagic() {
+          // "Piu-piu" fofo do pintinho
+          playTone(1350, 0.13, { type: 'sine', slideTo: 1850, volume: 0.11, delay: 0.08 });
+          playTone(1420, 0.14, { type: 'sine', slideTo: 1960, volume: 0.11, delay: 0.25 });
+
+          // Arpejo mágico de sininhos
+          const chime = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          chime.forEach((f, idx) => {
+            playTone(f, 0.42, { type: 'sine', volume: 0.06, delay: 0.12 + idx * 0.09 });
+          });
+        }
+
+        function playSoftClick() {
+          playTone(720, 0.06, { type: 'sine', slideTo: 880, volume: 0.05 });
+        }
+
+        function playQuack() {
+          if (isMuted || !quackAudio) return;
+          try {
+            quackAudio.pause();
+            quackAudio.currentTime = 0;
+            quackAudio.volume = 0.78;
+            const playback = quackAudio.play();
+            if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+          } catch (_) {
+            /* O convite continua funcional mesmo se o navegador bloquear o áudio. */
+          }
+        }
+
+        // Inicia o arquivo de música imediatamente dentro do clique do usuário,
+        // mas mantém o volume zerado até a tampa do ovo se abrir. Isso melhora
+        // a compatibilidade com as regras de autoplay do Safari/iPhone.
+        function startBackgroundMusic() {
+          if (!backgroundMusic || isMuted) return;
+          try {
+            if (musicFadeFrame) cancelAnimationFrame(musicFadeFrame);
+            musicFadeFrame = null;
+            musicRequested = true;
+            backgroundMusic.loop = true;
+            backgroundMusic.volume = 0;
+            const playback = backgroundMusic.play();
+            if (playback && typeof playback.catch === 'function') {
+              playback.catch(() => { musicRequested = false; });
+            }
+          } catch (_) {
+            musicRequested = false;
+          }
+        }
+
+        function fadeInBackgroundMusic() {
+          if (!backgroundMusic || isMuted || !musicRequested) return;
+          if (musicFadeFrame) cancelAnimationFrame(musicFadeFrame);
+          const startedAt = performance.now();
+          const fadeDuration = 1400;
+          const updateVolume = (now) => {
+            if (isMuted || !musicRequested) {
+              backgroundMusic.volume = 0;
+              musicFadeFrame = null;
+              return;
+            }
+            const progress = Math.min(1, (now - startedAt) / fadeDuration);
+            backgroundMusic.volume = MUSIC_VOLUME * progress;
+            if (progress < 1) {
+              musicFadeFrame = requestAnimationFrame(updateVolume);
+            } else {
+              musicFadeFrame = null;
+            }
+          };
+          musicFadeFrame = requestAnimationFrame(updateVolume);
+        }
+
+        function stopBackgroundMusic() {
+          if (musicFadeFrame) cancelAnimationFrame(musicFadeFrame);
+          musicFadeFrame = null;
+          musicRequested = false;
+          if (backgroundMusic) {
+            backgroundMusic.pause();
+            backgroundMusic.currentTime = 0;
+            backgroundMusic.volume = 0;
+          }
+        }
+
+        function toggleMute() {
+          isMuted = !isMuted;
+          if (isMuted) {
+            if (quackAudio) quackAudio.pause();
+            if (backgroundMusic) {
+              backgroundMusic.volume = 0;
+              backgroundMusic.pause();
+            }
+            if (musicFadeFrame) cancelAnimationFrame(musicFadeFrame);
+            musicFadeFrame = null;
+          }
+          btnAudioToggle.classList.toggle('is-muted', isMuted);
+          btnAudioToggle.title = isMuted ? 'Som desligado' : 'Som ligado';
+          btnAudioToggle.setAttribute('aria-label', isMuted ? 'Ligar música e efeitos sonoros' : 'Desligar música e efeitos sonoros');
+          if (!isMuted) {
+            ensureContext();
+            playSoftClick();
+            if (musicRequested && backgroundMusic) {
+              backgroundMusic.play().then(() => {
+                backgroundMusic.volume = MUSIC_VOLUME;
+              }).catch(() => {});
+            }
+          }
+        }
+
+        return {
+          ensureContext,
+          playEggTap,
+          playEggCrack,
+          playHatchMagic,
+          playSoftClick,
+          playQuack,
+          startBackgroundMusic,
+          fadeInBackgroundMusic,
+          stopBackgroundMusic,
+          toggleMute
+        };
+      })();
+
+      btnAudioToggle.addEventListener('click', () => {
+        SoundFX.toggleMute();
+      });
+
+      if (btnMaps) {
+        btnMaps.href = EVENT_CONFIG.mapsUrl;
+      }
+
+      /* ----------------------------------------------------------------------
+         NAVEGAÇÃO SUAVE ENTRE TELAS
+         ---------------------------------------------------------------------- */
+      function showScreen(targetKey) {
+        const current = Object.values(screens).find((el) => el.classList.contains('is-active'));
+        const next = screens[targetKey];
+
+        if (!next || current === next) return;
+
+        const switchNow = () => {
+          if (current) {
+            current.classList.remove('is-active', 'is-visible');
+          }
+          next.classList.add('is-active');
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              next.classList.add('is-visible');
+            });
+          });
+        };
+
+        if (current && !prefersReducedMotion) {
+          current.classList.remove('is-visible');
+          setTimeout(switchNow, 360);
+        } else {
+          switchNow();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         ANIMAÇÃO INTERATIVA DO OVINHO
+         ---------------------------------------------------------------------- */
+      function clearHatchTimers() {
+        hatchTimers.forEach((id) => clearTimeout(id));
+        hatchTimers = [];
+      }
+
+      function resetEgg() {
+        clearHatchTimers();
+        isHatching = false;
+        eggButton.disabled = false;
+        eggButton.classList.remove('is-hatching', 'step-wobble', 'step-crack', 'step-open');
+        particlesLayer.classList.remove('is-bursting');
+        eggHint.classList.remove('is-hidden');
+      }
+
+      function startHatchSequence() {
+        if (isHatching) return;
+        isHatching = true;
+        SoundFX.ensureContext();
+        // O usuário acabou de tocar no ovo: prepara a música agora para que
+        // Safari/iOS permita o playback; o volume só sobe quando o ovo abrir.
+        SoundFX.startBackgroundMusic();
+        eggButton.disabled = true;
+        eggButton.classList.add('is-hatching');
+        eggHint.classList.add('is-hidden');
+
+        if (prefersReducedMotion) {
+          SoundFX.playHatchMagic();
+          eggButton.classList.add('step-open');
+          SoundFX.fadeInBackgroundMusic();
+          hatchTimers.push(setTimeout(() => showScreen('invite'), 800));
+          return;
+        }
+
+        // 1. O ovo balança suavemente + som de batidinha
+        eggButton.classList.add('step-wobble');
+        SoundFX.playEggTap();
+
+        // 2. Rachaduras aparecem + som da casca rachando
+        hatchTimers.push(setTimeout(() => {
+          eggButton.classList.add('step-crack');
+          SoundFX.playEggCrack();
+        }, 620));
+
+        // 3 e 4. Tampa abre, patinho nasce, partículas flutuam + piu-piu e sininhos
+        hatchTimers.push(setTimeout(() => {
+          eggButton.classList.remove('step-wobble');
+          eggButton.classList.add('step-open');
+          particlesLayer.classList.add('is-bursting');
+          SoundFX.playHatchMagic();
+          SoundFX.fadeInBackgroundMusic();
+        }, 1420));
+
+        // 5. Transição suave para o convite principal
+        hatchTimers.push(setTimeout(() => {
+          showScreen('invite');
+        }, 3150));
+      }
+
+      eggButton.addEventListener('click', startHatchSequence);
+
+
+      /* ----------------------------------------------------------------------
+         PATINHOS INTERATIVOS: QUACK EM CADA TOQUE + MAMÃE APÓS TRÊS TOQUES
+         ---------------------------------------------------------------------- */
+      let duckTapCount = 0;
+      let familySceneActive = false;
+      let familyReturnTimer = null;
+      let motherQuackTimer = null;
+
+      duckButtons.forEach((duckButton) => {
+        duckButton.addEventListener('click', () => {
+          if (familySceneActive) return;
+
+          SoundFX.playQuack();
+          duckButton.classList.remove('is-tapped');
+          // Reinicia a animação de toque sem depender de classes acumuladas.
+          void duckButton.offsetWidth;
+          duckButton.classList.add('is-tapped');
+          window.setTimeout(() => duckButton.classList.remove('is-tapped'), 390);
+
+          duckTapCount += 1;
+          if (duckTapCount >= 3) {
+            familySceneActive = true;
+            duckTapCount = 0;
+            ducksSlot.classList.add('is-family');
+
+            // A mamãe responde com o mesmo áudio de quack depois de aparecer.
+            motherQuackTimer = window.setTimeout(() => {
+              SoundFX.playQuack();
+            }, 440);
+
+            // Os filhotes reaparecem sozinhos após a pequena surpresa.
+            familyReturnTimer = window.setTimeout(() => {
+              ducksSlot.classList.remove('is-family');
+              familySceneActive = false;
+              motherQuackTimer = null;
+              familyReturnTimer = null;
+            }, 3000);
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         INTERAÇÕES DOS BOTÕES E CARTÕES DE TAMANHO
+         ---------------------------------------------------------------------- */
+      btnGifts.addEventListener('click', () => {
+        SoundFX.playSoftClick();
+        showScreen('gifts');
+      });
+
+      btnBack.addEventListener('click', () => {
+        SoundFX.playSoftClick();
+        showScreen('invite');
+      });
+
+      btnReplay.addEventListener('click', () => {
+        SoundFX.playSoftClick();
+        SoundFX.stopBackgroundMusic();
+        resetEgg();
+        showScreen('egg');
+      });
+
+      sizeOptions.forEach((card) => {
+        const selectCard = () => {
+          SoundFX.playSoftClick();
+          sizeOptions.forEach((item) => item.classList.remove('is-selected'));
+          card.classList.add('is-selected');
+        };
+        card.addEventListener('click', selectCard);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard();
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         CONTAGEM REGRESSIVA EM TEMPO REAL (UTC-3 — HORÁRIO DE BRASÍLIA)
+         ---------------------------------------------------------------------- */
+      const targetTimestamp = new Date(EVENT_CONFIG.targetDateISO).getTime();
+
+      function padTwo(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const diff = targetTimestamp - Date.now();
+
+        if (diff <= 0) {
+          countdownBox.classList.add('is-finished');
+          return false;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDays.textContent = String(days);
+        cdHours.textContent = padTwo(hours);
+        cdMinutes.textContent = padTwo(minutes);
+        cdSeconds.textContent = padTwo(seconds);
+
+        return true;
+      }
+
+      if (updateCountdown()) {
+        const timerId = setInterval(() => {
+          if (!updateCountdown()) {
+            clearInterval(timerId);
+          }
+        }, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>

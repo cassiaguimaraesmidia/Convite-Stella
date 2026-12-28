@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+<defs>
+  <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0e9ad"/><stop offset=".38" stop-color="#b6ca7c"/><stop offset="1" stop-color="#71864a"/></linearGradient>
+  <linearGradient id="whitePetal" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset=".58" stop-color="#fff6e7"/><stop offset="1" stop-color="#e8d2ad"/></linearGradient>
+  <linearGradient id="pinkPetal" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffe0e8"/><stop offset=".56" stop-color="#f5a2b9"/><stop offset="1" stop-color="#df6b90"/></linearGradient>
+  <radialGradient id="gold" cx="35%" cy="28%"><stop offset="0" stop-color="#fff5bf"/><stop offset=".62" stop-color="#f8c953"/><stop offset="1" stop-color="#d99526"/></radialGradient>
+  <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dy="2.5"/><feComponentTransfer><feFuncA type="linear" slope=".17"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <g id="leafShape">
+    <path d="M0 0 C-24 -15 -30 -46 -8 -67 C20 -56 29 -27 0 0Z" fill="url(#leafGradient)" stroke="#71864a" stroke-width="1.6"/>
+    <path d="M0 -4 C-1 -23 -4 -43 -7 -61" fill="none" stroke="#eaf0c6" stroke-width="1.7" opacity=".85"/>
+    <path d="M-2 -20 Q-13 -32 -18 -39 M-4 -36 Q8 -45 14 -49" fill="none" stroke="#82974e" stroke-width="1.1" opacity=".65"/>
+  </g>
+  <g id="whiteFlower" filter="url(#shadow)">
+    <g fill="url(#whitePetal)" stroke="#d7b98e" stroke-width="1.25">
+      <ellipse cx="0" cy="-39" rx="19" ry="33"/><ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(45)"/><ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(90)"/><ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(180)"/><ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(225)"/><ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(270)"/><ellipse cx="0" cy="-39" rx="19" ry="33" transform="rotate(315)"/>
+    </g>
+    <circle r="19" fill="url(#gold)" stroke="#d69a2c" stroke-width="1.5"/><circle r="8" fill="#ffe69a" opacity=".72"/>
+    <circle cx="-7" cy="-7" r="2" fill="#fff9d9" opacity=".8"/><circle cx="7" cy="5" r="1.8" fill="#fff9d9" opacity=".8"/>
+  </g>
+  <g id="pinkFlower" filter="url(#shadow)">
+    <g fill="url(#pinkPetal)" stroke="#d87998" stroke-width="1.25">
+      <ellipse cx="0" cy="-31" rx="17" ry="28"/><ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(45)"/><ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(90)"/><ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(180)"/><ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(225)"/><ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(270)"/><ellipse cx="0" cy="-31" rx="17" ry="28" transform="rotate(315)"/>
+    </g>
+    <circle r="16" fill="url(#gold)" stroke="#d69a2c" stroke-width="1.4"/><circle r="6.5" fill="#ffe69a" opacity=".72"/>
+  </g>
+</defs>
+<g filter="url(#shadow)">
+  <!-- Ramos finos conectam a folhagem às flores -->
+  <g fill="none" stroke="#8fa45d" stroke-width="3.2" stroke-linecap="round" opacity=".82">
+    <path d="M128 125 Q108 130 100 160"/>
+    <path d="M126 145 Q120 195 125 248"/>
+    <path d="M145 112 Q157 84 170 68"/>
+    <path d="M224 204 Q232 185 232 160"/>
+    <path d="M222 226 Q236 236 240 242"/>
+    <path d="M196 234 Q178 244 160 247"/>
+  </g>
+  <!-- Folhagem compacta, totalmente contida no quadro -->
+  <use href="#leafShape" transform="translate(100 160) rotate(-70) scale(.72)"/>
+  <use href="#leafShape" transform="translate(125 248) rotate(-135) scale(.72)"/>
+  <use href="#leafShape" transform="translate(170 68) rotate(35) scale(.68)"/>
+  <use href="#leafShape" transform="translate(232 160) rotate(80) scale(.70)"/>
+  <use href="#leafShape" transform="translate(240 242) rotate(130) scale(.70)"/>
+  <use href="#leafShape" transform="translate(160 247) rotate(185) scale(.58)"/>
+  <use href="#whiteFlower" transform="translate(132 119) scale(1.02)"/>
+  <use href="#pinkFlower" transform="translate(207 215) scale(.94)"/>
+</g>
+</svg>
