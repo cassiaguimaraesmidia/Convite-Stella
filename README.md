@@ -31,3 +31,8 @@ Este pacote contém o site interativo pronto para publicação no GitHub Pages.
 - O fundo usa o mesmo xadrez rosa e branco do convite.
 - Após aproximadamente 2,3 segundos, a assinatura desaparece suavemente e revela o ovinho.
 - A logo foi adaptada para rosa antigo, mantendo o desenho e a transparência do arquivo original para boa leitura sobre o cartão creme.
+
+
+## Confirmação de presença
+- O convite inclui uma seção de RSVP com duas opções: “Vou comparecer” e “Não poderei ir”.
+- Ambas abrem uma conversa no WhatsApp com uma mensagem pronta para o número +55 11 96375-9564. A pessoa pode revisar ou editar a mensagem antes de enviar.
